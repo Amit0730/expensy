@@ -29,8 +29,7 @@ scratch/
 # Android / iOS build artifacts & Capacitor synced web assets
 **/.gradle/
 local.properties
-frontend/android/build/
-frontend/android/app/build/
+frontend/android/**/build/
 frontend/android/app/src/main/assets/public/
 frontend/ios/App/build/
 frontend/ios/App/Pods/
