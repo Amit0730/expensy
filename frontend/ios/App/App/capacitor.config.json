@@ -1,0 +1,34 @@
+{
+	"appId": "com.expensy.app",
+	"appName": "Expensy",
+	"webDir": "out",
+	"plugins": {
+		"PushNotifications": {
+			"presentationOptions": [
+				"badge",
+				"sound",
+				"alert"
+			],
+			"smallIcon": "ic_stat_notification",
+			"iconColor": "#4F46E5"
+		},
+		"LocalNotifications": {
+			"smallIcon": "ic_stat_notification",
+			"iconColor": "#4F46E5"
+		},
+		"Keyboard": {
+			"resize": "none"
+		},
+		"AdMob": {
+			"androidAppId": "ca-app-pub-8831212759936845~6432429408",
+			"iosAppId": "ca-app-pub-8831212759936845~6432429408"
+		}
+	},
+	"packageClassList": [
+		"AppPlugin",
+		"CAPCameraPlugin",
+		"HapticsPlugin",
+		"LocalNotificationsPlugin",
+		"PushNotificationsPlugin"
+	]
+}

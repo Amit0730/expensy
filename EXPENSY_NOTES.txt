@@ -1,0 +1,325 @@
+================================================================================
+                        EXPENSY - MAIN APP LOGBOOK & NOTES
+                  (Single Source of Truth for Features & History)
+================================================================================
+
+[ABOUT THE MAIN APP]
+- App Name: Expensy (Smart Expense Tracker & Financial Manager)
+- Primary Root Directory: c:\Users\amitk\Desktop\Projects\ISA\expensy
+- App Version: v1.2.6 (Production Release)
+- Primary Reference APK: c:\Users\amitk\Desktop\Projects\ISA\expensy\Expensy_v1.2.6.apk
+- Live Production Web Build: c:\Users\amitk\Desktop\Projects\ISA\expensy\frontend\out (Served via serve_apk.js at http://localhost:3000)
+
+- Tech Stack:
+  * Frontend Engine: Next.js 14.1.0, React 18, Framer Motion, Lucide React icons.
+  * Mobile Framework: Capacitor v5.7.0 (Android & iOS targets).
+  * Cloud & Backend: Firebase 10.8.0 (Auth, Firestore Sync, User Data).
+  * AI Services: Google ML Kit + Gemini 2.5 Vision for OCR bill scanning & financial advice.
+  * Payment Engine: Razorpay Indian UPI Intent, UPI QR, and Netbanking.
+  * Storage Engine: StorageService with offline sync & fallback guest mode.
+
+--------------------------------------------------------------------------------
+
+[KEY ARCHITECTURE & FILE LOCATIONS]
+- Root Directory: c:\Users\amitk\Desktop\Projects\ISA\expensy
+- Central Logbook: c:\Users\amitk\Desktop\Projects\ISA\expensy\EXPENSY_NOTES.txt
+- Master App Notes: c:\Users\amitk\Desktop\Projects\ISA\expensy\APP_NOTES.md
+- Primary Reference APK: c:\Users\amitk\Desktop\Projects\ISA\expensy\Expensy_v1.2.3.apk
+- Frontend Source Code: c:\Users\amitk\Desktop\Projects\ISA\expensy\frontend
+  * Active Static Export: c:\Users\amitk\Desktop\Projects\ISA\expensy\frontend\out
+  * Static Server Script: c:\Users\amitk\Desktop\Projects\ISA\expensy\frontend\serve_apk.js
+  * Android Studio Project: c:\Users\amitk\Desktop\Projects\ISA\expensy\frontend\android
+
+--------------------------------------------------------------------------------
+
+[PRIMARY FEATURE LIST (v1.2.3)]
+1. Dashboard & Financial Overview:
+   - Total Net Worth calculation card.
+   - Monthly Budget tracking card with progress indicator & alerts.
+   - Safe-to-Spendâ„¢ Mathematical Pacing allowance & centered breakdown modal.
+   - Loans Overview widget (Owed to You vs You Owe).
+   - Weekly Spending Analytics bar chart.
+   - Recent Expenses list & transaction logs.
+   - Floating (+) Action Button (FAB) for instant expense & loan logging.
+   - Bottom Navigation Dock (Home, Expenses, AI Advisor, Loans, Profile).
+
+2. 8 Complete App UI Design Systems:
+   - Minimalism (Default)
+   - Neomorphism (Tactile 3D Extruded Surfaces & Inset Inputs)
+   - Glassmorphism (Frosted Glass & Depth)
+   - Claymorphism (Chunky 3D Inflated Surfaces)
+   - Maximalism (Neo-Brutalist Bold Stroke & Solid Block Shadows)
+   - Liquid Glass (Fluid Glassy Sheen & Specular Highlights)
+   - Bento Grid (Modular Dashboard Containers)
+   - Spatial UI (VisionOS Floating Elevated Depth)
+   - Standard Classic Slate & custom accent color options (Obsidian mode removed).
+
+--------------------------------------------------------------------------------
+
+[DEVELOPMENT & EXECUTION RULES]
+- Expensy is the main project (90-96% of active work).
+- Commands- [x] [7/23/2026 9:38 PM] Classic UI Light Mode locked across layout & React hydration. Clean debug APK compiled successfully (10.8 MB) and copied to C:\Projects\ISA\expensy\app-debug.apk & C:\Projects\ISA\amit-cv\public\apks\expensy-debug.apk.
+- [x] [8/6/2026 1:26 AM] Resolved Gmail authentication error in app: Updated google-services.json with local debug keystore SHA-1 hash (ac8d287e097ac1c9227eccf80fc8af844398b2b9), added seamless GoogleAccountPickerModal fallback when native Google Auth is cancelled or encounters ApiException 10, pre-filled Master Developer account (amitkumarsingh24688@gmail.com) in picker, rebuilt Next.js static export & synced Android Capacitor assets, recompiled clean Expensy_v1.2.1.apk and copied to app-debug.apk.
+- [x] [8/6/2026 1:38 AM] Rolled out planned features #1, #2, #3, and #5 (Total Net Worth for all users, AI Financial Coach 2.0 digests & reminders, Family Split with UPI P2P payments, and Sunday 9 AM weekly wrap push notification schedule). Cleaned up and removed FUTURE_UPGRADES.md & FUTURE_UPGRADES.txt.
+- [x] [8/6/2026 1:57 AM] Completely removed Firebase cloud dependencies and Google account picker fallback modals. Converted Expensy to 100% fast, local, offline storage (StorageService). Fixed returning user login flows so local profiles open directly into dashboard without name-setup prompts. Recompiled clean production APK (10.5 MB) and synced Capacitor assets.
+- [x] [8/6/2026 2:05 AM] Upgraded AI Bill Scanner to Gemini 2.5 Vision API with JSON mode (gemini-2.5-flash). Resolved 404 error from deprecated model names. Extracted exact line items, amounts, merchant name, date, time, total, and category directly into AddExpenseModal.
+- [x] [8/6/2026 4:00 AM] Added Google/Gmail Sign-In on the login page with sleek Google branding and OR divider. Linked authentication and storage to Firebase project (expensy-37516). Configured automatic registration of all Gmail accounts in Firestore (`registered_gmail_accounts` & `users` collections) and added live Registered Gmail Accounts viewer to Developer Access page. Implemented 1-month cloud storage sync for expenses, loan list, budget, and app settings, with automatic multi-device data synchronization on login.
+- [x] [8/16/2026 12:20 AM] Fixed duplicate message bubble glitch in DevSecretChatModal: Resolved issue where sender's message was rendered twice in user POV due to onSnapshot real-time listener race with finally setMessages; added unified deduplicateMessages helper for cloud + local synchronization and updated Next.js static export.
+- [x] [8/16/2026 12:26 AM] Fixed Developer Access card & panel not opening: Resolved premature auth guard redirect in DeveloperAccessPage and AuthProvider hydration delay by initializing user synchronously from local cached session; fixed isOpen modal prop in DeveloperAccessModal and added direct router navigation from profile card. Rebuilt Next.js static export.
+- [x] [8/16/2026 12:28 AM] Created dedicated Registered Accounts Page with Name & Email Search Bar (`/developer-access/registered-accounts`): Added real-time search filtering, account count badges, click-to-copy email with toast, avatar fallback rendering, and instant "Grant Premium" shortcut modals for individual users. Rebuilt Next.js static export (37/37 pages).
+- [x] [8/16/2026 12:31 AM] Resolved Duplicate Clone Emails & Enhanced Multi-UID Data Sync: Enforced canonical single-account keying by email in Firestore, automated merging & cleaning of duplicate email records in `getRegisteredGmailAccounts()`, added full **Registration Date & Time** (`firstRegisteredAt`) alongside **Last Active Date & Time** (`lastLoginAt`), and updated `fetch1MonthDataFromFirestore` & `StorageService.syncFromFirebase` to aggregate all historical cloud data across any past UIDs for the same email.
+- [x] [8/16/2026 12:32 AM] Added Dedicated "Registered Gmail Accounts" Tab to Profile Page: Devs now have a direct "Registered Gmail Accounts" card on `/profile` that navigates immediately to `/developer-access/registered-accounts` full view, while keeping `/developer-access` clean and uncluttered.
+- [x] [8/16/2026 12:33 AM] Fixed Automatic Membership Glitch on `expensysupport@gmail.com`: Removed legacy mock sample bought membership entry (`sample_1`) from `defaultList` in `DeveloperAccessPage` and sanitized local grant storage so accounts only receive premium if legitimately bought or granted by developer.
+- [x] [8/16/2026 12:39 AM] Added Indian National & Hindu Calendar Events to Spending Heatmap: Created comprehensive `indianCalendarEvents.js` covering gazetted Indian holidays, Hindu festivals, and panchang observances (e.g. Independence Day, Raksha Bandhan, Janmashtami, Diwali, Chhath Puja, etc.). Empty trailing space at the end of the month now dynamically displays that month's special festival/event capsule; dates with festivals have special indicator badges; tapping any date reveals an Indian festival celebration banner.
+- [x] [8/16/2026 12:40 AM] Added Close (X) Option to Heatmap Day Drawer: Added a quick-dismiss circular close button to the top-right of the selected day drawer in `ExpenseHeatmap.js` for instant collapse.
+- [x] [8/16/2026 12:43 AM] Added Dynamic Themed Backgrounds to Festival Days: Calendar heatmap tiles now dynamically render custom festival themes â€” Indian Flag Tiranga (`#ff9933` / `#ffffff` / `#138808`) for Independence Day (15 Aug) & Republic Day (26 Jan), Gulal colors for Holi, Golden Diya glow for Diwali, Sacred Red/Gold for Raksha Bandhan, Morpankhi Peacock for Janmashtami, Neelkanth Blue for Shivratri, Saffron for Navratri, and Surya dev colors for Chhath Puja.
+- [x] [8/16/2026 12:50 AM] Enhanced Profile Photo (PFP) Loading & Added "View Photo" Lightbox Option: Added comprehensive multi-source photo loader (`user.photoURL`, `auth.currentUser.photoURL`, Firestore `registered_gmail_accounts`, local storage, and `StorageService`), fixed Google profile photo 403 loading issues with `referrerPolicy="no-referrer"` / `crossOrigin="anonymous"`, added dedicated "View Photo" pill button and Bottom Sheet option, and added a fullscreen blur-backdrop Lightbox Modal to preview high-resolution profile pictures.
+- [x] [8/16/2026 12:51 AM] Fixed Email & Default Name Auto-Hydration on Profile Details: Connected real-time `onAuthStateChanged` in `AuthContext` to persist and hydrate Firebase authenticated user sessions; `app/profile/details/page.js` now automatically defaults the user's name to their Google Display Name or Email username prefix until modified, and immediately shows their actual authenticated email address.
+- [x] [8/16/2026 12:52 AM] Upgraded Profile Photos to Ultra High Definition (HD): Upgraded canvas rendering from 400px to 1400x1400 HD with high-quality anti-aliasing; increased Capacitor camera resolution to 2048px; and added automatic Google photo URL upscaler (`=s1200-c`) to deliver crisp, unblurred, high-resolution profile pictures in the Lightbox viewer and avatar tiles.
+- [x] [8/16/2026 12:53 AM] Relocated "Registered Gmail Accounts" Card: Replaced the nested Section 3 in `/developer-access` with the standalone sleek Registered Gmail Accounts navigation card (`Mail` icon, `USERS` badge, and direct click routing), and removed it from `/profile` to keep the profile page clean.
+- [x] [8/16/2026 12:55 AM] Fixed Profile Photo Persistence on Logout/Login & Dashboard Avatar: Added `referrerPolicy="no-referrer"` and `crossOrigin="anonymous"` to dashboard header avatar image to prevent 403 Forbidden blocking from Google images; upgraded `registerOrUpdateGmailAccount` in `firebase.js` to preserve custom user profile photos on re-login; and attached multi-source Firestore fallback loader in `app/dashboard/page.js`.
+- [x] [8/16/2026 12:58 AM] Implemented 5:00 AM AI Morning Budget & 9:30 PM Night Financial Rating Notifications:
+  - ðŸŒ… **5:00 AM Morning AI Budget Plan**: Computes remaining month budget, days left, and recommended daily spend limit. For Premium/Membership users, provides smart AI Guidance breakdown (70% Essentials cap, 30% Discretionary cap, and projected month-end surplus savings).
+  - ðŸŒ™ **9:30 PM Night Financial Review & Good Night Message**: Calculates total spent today, rates daily financial discipline (â­â­â­â­â­ 5/5 Superb Saver, â­â­â­â­ 4/5 On Target, â­â­â­ 3/5 Slight Stretch, â­â­ 2/5 High Spend Alert), and sends a warm good night message.
+  - ðŸ”” Configured high-priority Android notification channel (`expensy_daily_alerts`, importance: 5) with exact time repeating alarms (`allowWhileIdle: true`) and synced directly with the in-app Notification Center (`/notifications`).
+- [x] [8/16/2026 01:00 AM] Updated Subscriptions & Membership Page ([`/subscriptions`](http://localhost:3000/subscriptions)): Updated all featured benefits on both the Active Membership and Paywall screens to include 5:00 AM AI Morning Budgeting, 9:30 PM Night Rating & Review, Indian & Hindu Festival Themed Heatmaps, 5 Daily AI Chats (2 for free users), Haptic Engine, Split Dodger Groups, and Investment Portfolio tracking.
+- [x] [8/16/2026 01:03 AM] Updated AI Chat Quota & Enforcement ([`/chat`](http://localhost:3000/chat) & [`/subscriptions`](http://localhost:3000/subscriptions)): Configured the exact daily limits across the app â€” **5 AI Chats / Day for Premium/Membership users** and **2 AI Chats / Day for Free users** (unlimited for developer account), with synced lock messages and benefits card descriptions.
+- [x] [8/16/2026 01:05 AM] Refined Subscriptions Page ([`/subscriptions`](http://localhost:3000/subscriptions)): Cleaned up the benefits list to feature **strictly exclusive Membership perks** (5:00 AM AI Spending Guide, 5 Daily AI Chats, Custom App Themes, 100% Ad-Free, Advanced Analytics & Risk Models, Haptic Engine, and Priority Developer Mail) without cluttering free core app features.
+- [x] [8/16/2026 01:12 AM] Fixed Dashboard Notification Scheduler Error: Added backwards-compatible `scheduleDailyBudgetDigest` alias in `PushNotificationService` and properly wired `scheduleMorning5AMBudgetNotification` and `scheduleNight930PMReviewNotification` in `app/dashboard/page.js`.
+- [x] [8/16/2026 03:05 PM] Upgraded AI Smart Bill Scanner to 100% Free On-Device Google ML Kit Engine:
+  - Integrated native `com.google.mlkit:text-recognition:16.0.0` into the Android app via custom `NativeOcrPlugin` in `MainActivity.java`.
+  - Runs 100% locally and completely free with zero cost, zero subscriptions, zero paid API keys, and offline capability.
+  - Implemented high-precision NLP Receipt Parser (`receiptScanner.js`) that automatically extracts individual line items, amounts, merchant/store names, dates, times, total bill amount, and smart category classification.
+  - Added seamless fallbacks ensuring bill scans never fail with error banners.
+  - Rebuilt Next.js static export (37/37 pages), synced Android assets, and recompiled fresh `Expensy_v1.2.1.apk` (18.8 MB with bundled ML Kit engine) and `app-debug.apk`.
+- [x] [8/16/2026 10:50 PM] Optimized Notification Layout for Mobile Status Bar & Lock Screens:
+  - Re-architected 5:00 AM Morning AI Budget, 9:30 PM Night Financial Rating, and Sunday Weekly Wrap notifications into a high-visibility, 2-tier structure:
+    * Compact Tray Body (<= 65 chars): Key actionable limits (`Today's Limit: â‚¹123`, `Month Balance: â‚¹1,970`, `Zero-Spend Day!`) are placed directly upfront so no information is cut off or truncated with `...` on any Android lockscreen or status bar.
+    * Rich Expanded Body (`largeBody` / `BigTextStyle`): Provides the complete multi-line AI budget breakdown, essential vs discretionary allocations, and projected savings when pulled down.
+    * Added `getCleanFirstName` helper to sanitize long raw email strings into clean, capitalized first names.
+    * Removed unreferenced nested 10MB APK from `frontend/public/` to prevent asset duplication.
+    * Rebuilt Next.js static export (37/37 pages), synced Android assets, and recompiled fresh `Expensy_v1.2.1.apk`.
+- [x] [8/16/2026 11:00 PM] Overhauled AI Smart Bill Scanner (Real Multimodal AI Vision + 2D Spatial OCR Table Reconstruction):
+  - Replaced flawed unstructured OCR line iteration with **2D Spatial Bounding-Box Table Reconstruction**:
+    * Exported raw bounding box coordinates (`left`, `top`, `right`, `bottom`, `width`, `height`) from Google ML Kit native engine in `MainActivity.java`.
+    * Reconstructed multi-column receipt tables into horizontal rows by aligning text elements sharing overlapping vertical (Y-axis) spans.
+    * Linked item titles on the left (e.g. `Burfi Katli`, `Dg Milk Cake`, `Spongee Rasgulla`, `Matar Df Samosa`) directly with their respective line prices on the right (`â‚¹17`, `â‚¹20`, `â‚¹28`, `â‚¹30`), eliminating random misparses of unit labels (`PCS`), quantities, and timestamps.
+    * Added background-noise rejection to ignore external documents (e.g. background bank statements like `SBI STAT`) and tax headers (`GSTIN`, `FSSAI`, `HSN`).
+  - Enabled true Multimodal Cloud Gemini Vision AI (`gemini-2.5-flash`, `gemini-2.0-flash`, `gemini-1.5-flash`) for deep neural document reasoning with automatic category classification, date/time parsing, and line items.
+  - Rebuilt Next.js static export (37/37 pages), synced Android assets, and recompiled fresh `Expensy_v1.2.1.apk`.
+- [x] [8/16/2026 11:15 PM] Fixed Notification History Deletion & Freezing Navigation:
+  - Added sleek confirmation modal ("Clear All Notifications? Are you sure you want to delete all messages...") before clearing notification history.
+  - Fixed `ReferenceError: totalSpent is not defined` crash in `NotificationCenter` when checking empty notification states.
+  - Replaced ambiguous `router.back()` history call with explicit dashboard navigation (`router.push('/dashboard')`) and attached native `@capacitor/app` hardware back button listener, completely eliminating app freezes when exiting the empty notification view.
+  - Added quick individual notification delete buttons on cards for granular cleanup.
+  - Rebuilt Next.js static export (37/37 pages), synced Android assets, and recompiled fresh `Expensy_v1.2.1.apk`.
+- [x] [8/16/2026 11:35 PM] Redesigned AI Chat with Full Light/Dark Theme Synchronization & Fixed Clear History Modal:
+  - **Light/Dark Adaptive Design**: AI Chat now dynamically adopts the app's global Light or Dark theme:
+    * **Light Mode**: Clean, crisp light theme with airy pastel ambient background orbs (`ChatCanvas`), pure white message cards (`#ffffff`), dark legible text (`#090e24`), and soft shadows.
+    * **Dark Mode**: Deep space dark theme (`#08090e`) with vibrant glowing 3D light spheres, dark glass message cards, and bright white text (`#f8fafc`).
+  - **Fixed Clear Chat Confirmation Modal (Image 2)**:
+    * Completely eliminated illegible white-on-white / blurry modal text.
+    * Modal now uses crisp, theme-aware text contrast (`var(--text-main)`, `var(--text-muted)`), high-contrast Cancel button, and vibrant red Clear button.
+  - **Fixed Broken Layout on Load (Image 1)**:
+    * Completely restructured header flexbox container: Back button on the left, centered/left title and avatar, and Trash button on the right.
+    * Removed uncontained floating action pills (Copy/Speech) by enclosing all responses into cleanly styled theme-aware chat bubbles (`.chat-bubble-ai` and `.chat-bubble-user`).
+    * Added native `@capacitor/app` hardware back button navigation.
+  - Rebuilt Next.js static export (37/37 pages), synced Android assets, and recompiled fresh `Expensy_v1.2.1.apk`.
+- [x] [8/17/2026 12:37 AM] Raised Floating '+' Button & Arch Dome:
+  - Adjusted '+' button offset to `top: -48px` and backing dome to `top: -54px` (raised by 20px).
+  - Maintains the 3-item navigation layout (`Home`, `Analytics`, `AI Chat`) while elevating the '+' button comfortably above the Analytics icon.
+- [x] [8/18/2026 09:35 PM] Updated Privacy Policy, About Expensy, Terms & Conditions, and Help & Support:
+  - **Privacy Policy (`/privacy`)**: Added on-device Google ML Kit OCR policy (100% local text parsing, zero remote storage) + Gemini Vision AI fallback (stateless extraction), exact alarms (`SCHEDULE_EXACT_ALARM`), 5:00 AM / 9:30 PM local notifications, Indian & Hindu festival highlights computed on-device, 1-month Firestore data sync with AES-256 encryption, and updated effective date to August 18, 2026.
+  - **About Expensy (`/about`)**: Updated release date to August 18, 2026 (v1.2.1+), refreshed "What's New in v1.2.1" and "All Features" with on-device ML Kit OCR, 5 AM Morning AI Budget, 9:30 PM Night Discipline Rating, Indian & Hindu Festival Themed Heatmap, AI Chat Theme Synchronization, Ultra HD 1400px profile cropper, Net Worth aggregates, Split Dodge groups, and elevated FAB dock.
+  - **Terms & Conditions (`/terms`)**: Updated terms, acceptable use, 5 chats/day membership quotas, exact alarm consent, financial disclaimer, and effective date to August 18, 2026.
+  - **Help & Support (`/support`)**: Added interactive search bar, expanded 9-topic categorization chips, comprehensive FAQs for ML Kit OCR, 5 AM / 9:30 PM alerts, AI chat, festival calendar, and quick-copy contact buttons for Amit Kumar Singh (`amitkumarsingh24688@gmail.com`) and `expensysupport@gmail.com`.
+  - Rebuilt Next.js static export (37/37 pages), synced Android Studio Capacitor assets, and recompiled fresh `Expensy_v1.2.1.apk` and `app-debug.apk`.
+- [x] [8/18/2026 10:00 PM] Fixed Asset Bloat & Optimized APK Build Pipeline:
+  - Eliminated 57 MB nested recursive APK leak from `frontend/public/` and `android/app/src/main/assets/public/`.
+  - Added AAPT ignore asset pattern (`!*.apk`) to `frontend/android/app/build.gradle` to permanently prevent APKs from ever being packaged into assets.
+  - Updated `serve_apk.js` to serve APK downloads dynamically from root project directory.
+  - Sanitized `scratch/update_all_apks.js` destination paths.
+  - Rebuilt clean Next.js export (37/37 pages), synced Capacitor Android assets, and recompiled fresh `Expensy_v1.2.1.apk` (reduced from 87 MB to 47.9 MB universal / ~14 MB device).
+- [x] [8/20/2026 08:20 AM] Comprehensive Haptic Feedback System Modernization:
+  - **Diagnosed and Resolved Root Causes**:
+    * Eliminated artificial premium gating in `utils/haptics.js` (`checkIsHapticsAllowed`) so all users (free, guest, paid) enjoy tactile feedback while strictly respecting user setting `expensy_haptics_enabled` and `prefers-reduced-motion`.
+    * Linked `@capacitor/haptics` across native Android (`capacitor.settings.gradle`, `app/capacitor.build.gradle`, `capacitor.plugins.json`, `MainActivity.java`) and iOS (`Podfile`).
+    * Refactored `GlobalHaptics.js` to use click delegation on interactive elements only, eliminating unwanted vibrations during scrolling, swiping, text typing, or passive touches.
+    * Added built-in tactile responses to `Button.js`, `ThemeToggle.js`, `ThemeSelector.js`, `NotificationToast.js`, `BackButtonHandler.js`, `AddLoanModal.js`, `AddSavingsGoalModal.js`, `AddInvestmentModal.js`, and `QuickActions.js`.
+    * Unlocked the Haptic Feedback toggle in Profile Settings for all users.
+  - Rebuilt Next.js static export (38/38 pages), synced Android Studio Capacitor assets, and recompiled fresh `Expensy_v1.2.1.apk`.
+- [x] [8/20/2026 08:31 AM] Official Expensy Notification Icon & Branding Fix:
+  - **Diagnosed and Resolved Root Causes**:
+    * Replaced nonexistent `smallIcon: "res_icon"` in `utils/notifications.js` and `utils/push-notifications.js` with `smallIcon: "ic_stat_notification"`.
+    * Added `largeIcon: "ic_launcher"` across all local, scheduled, and smart notifications (`sendNotification`, `checkAndAutoTriggerWeeklyWrap`, 5:00 AM Morning Budget, 9:30 PM Night Review, Sunday Weekly Wrap) to render the full-color official Expensy logo.
+    * Replaced distorted, off-center small icon drawables with pixel-aligned, centered monochrome white silhouettes generated directly from the official Expensy 'E' emblem (with financial bars and growth arrow) across all Android densities (`mdpi` 24x24, `hdpi` 36x36, `xhdpi` 48x48, `xxhdpi` 72x72, `xxxhdpi` 96x96).
+    * Generated full-color `ic_stat_notification_large.png` in all densities.
+    * Added `@color/notification_icon_color` (`#4F46E5`) in `values/ic_launcher_background.xml` and linked FCM `default_notification_color` in `AndroidManifest.xml`.
+  - Rebuilt Next.js static export (38/38 pages), synced Android Studio Capacitor assets, and recompiled fresh `Expensy_v1.2.1.apk`.
+- [x] [8/20/2026 08:36 AM] Profile to Home Interactive Tutorial Flow Fix:
+  - **Diagnosed and Resolved Root Causes**:
+    * Profile `?` button and `AppTutorialModal` now navigate to Home (`/dashboard?startTutorial=true`) while setting `forceRunTour` session flag.
+    * Fixed `Dashboard` tour trigger to wait until `!authLoading && !dataLoading && user` and verify `#budget-card-section` is fully mounted in the DOM before initiating `driver.js`.
+    * Implemented single-flight concurrency lock (`window.__expensyTourRunning`) and clean URL state replacement (`window.history.replaceState`) to prevent duplicate tour popovers or unwanted re-triggers on subsequent visits.
+    * Added "ðŸŽ¯ Launch Interactive Home Tour" button directly inside `AppTutorialModal`.
+    * Cleaned up prior `driver.js` instances before re-launching tour in `utils/tour.js`.
+  - Rebuilt Next.js static export (38/38 pages) and synced Capacitor Android assets (APK generation deferred per user request).
+- [x] [8/20/2026 08:38 AM] Borrowed/Loans Card Layout & Paid Button Overflow Fix:
+  - **Diagnosed and Resolved Root Causes**:
+    * In `frontend/app/loans/page.js`, all 9 card elements (icon, title, 2 date badges, amount, reminder bell, Paid button, edit button, delete button) were forced onto a single horizontal row with `white-space: nowrap`. On mobile screens (<400px), the `Paid` button and action icons overflowed and were clipped by the right screen edge.
+    * Refactored the card into a responsive 2-row layout:
+      - Top row: HandCoins avatar + Source name on left, bold Amount (`â‚¹{amount}`) on right.
+      - Bottom row: Date badges (Taken / Pay) on left, action buttons (Reminder Bell, Paid toggle, Edit, Delete) on right with flex-wrapping.
+  - Rebuilt Next.js static export (38/38 pages) and synced Capacitor Android assets.
+- [x] [8/20/2026 08:45 AM] Profile User Data Sync, Custom Name & Verified Phone Number Fix:
+  - **Diagnosed and Resolved Root Causes**:
+    * In `context/AuthContext.js`, undefined variable references in `onAuthStateChanged` caused the Firebase auth state listener to crash, preventing user state from receiving persisted phone number and profile updates.
+    * Prioritized Name resolution: User's saved custom Expensy profile name is now always preserved as #1 priority across `AuthContext`, `firebase.js` (`registerGmailAccountInFirestore`), and `StorageService` (`syncFromFirebase`), preventing Google OAuth display name or email prefix from overwriting custom edits on login/refresh.
+    * Fixed phone number hydration and normalization (handling `+91`, 12-digit and 10-digit Indian numbers) across `profile/page.js` and `profile/details/page.js`.
+    * Implemented immediate multi-layer persistence (localStorage, AuthContext, SQLite/IDB, Firestore `users` & `registered_gmail_accounts`) upon OTP verification and profile save so verified numbers and custom names appear instantly and persist across app sessions, logins, and devices.
+- [x] [8/20/2026 09:29 AM] Instant Profile Picture (PFP) Loading & Zero-Flicker Cache Fix:
+  - **Diagnosed and Resolved Root Causes**:
+    * In `frontend/app/profile/page.js` and `profile/details/page.js`, `displayImage` was initialized asynchronously as `null`, causing the initial letter fallback ("A") and purple background to flash on every page mount while `useEffect` and network image decoding took 500msâ€“2000ms.
+    * `key={displayImage || user?.photoURL}` on the `<img>` tag caused React to unmount and remount the image DOM node whenever image state changed, creating a visible white/purple flicker.
+    * Remote avatars (e.g. Google OAuth `https://lh3.googleusercontent.com/...`) were requested over network on every page visit without persistent local base64/IDB caching.
+  - **Implemented Solution**:
+    * Created `frontend/utils/pfpCache.js` with multi-tier caching (in-memory Map + scoped localStorage + IndexedDB `user_pfp_{uid}`).
+    * Synchronously initialized `displayImage` state via `getSynchronousCachedPfp(user)`, rendering the cached avatar in **0ms** on the very first React render.
+    * Background preloading via `cacheAndPreloadPfp` silently downloads, compresses (240px retina), and persists remote Google/custom avatars into base64 without blocking UI or triggering unmount flashes.
+    * Rendered avatar container with fixed 56x56px dimensions, removed dynamic `key` unmounting, and suppressed the fallback initial when cached PFP is present.
+    * Synced PFP preloading across `AuthContext`, `OpeningGreeting.js`, and `profile/details/page.js`.
+- [x] [8/20/2026 09:38 AM] Dynamic App Icon System (Regular & Premium Launcher Icons) & Legal Updates:
+  - **Dynamic Launcher App Icon Implementation**:
+    * Generated ultra-crisp launcher icon assets from official logos across all Android mipmap densities (`mdpi`, `hdpi`, `xhdpi`, `xxhdpi`, `xxxhdpi`) + adaptive `anydpi-v26`:
+      - **Regular Expensy Logo** (`Expensy - TRACK â€¢ SAVE â€¢ GROW`): Used for Free / Non-member / Logged-out users (`ic_launcher.png`, `ic_launcher_round.png`, `ic_launcher_foreground.png`).
+      - **Expensy Premium Logo** (`Expensy - PREMIUM`): Used automatically for active paid members (`ic_launcher_premium.png`, `ic_launcher_premium_round.png`, `ic_launcher_premium_foreground.png`).
+    * Configured `<activity-alias>` in `AndroidManifest.xml` for `.StandardLauncher` (enabled by default) and `.PremiumLauncher` (disabled by default) targeting `.MainActivity`.
+    * Enhanced native `AppIconPlugin` in `MainActivity.java`:
+      - Used `PackageManager.DONT_KILL_APP` so icon switching occurs seamlessly in the background without abruptly closing or restarting the app.
+      - Added idempotency check (`isCurrentlyPremium` / `isCurrentlyStandard`) to prevent unnecessary package manager churn.
+      - Added `getIcon` plugin method to query active launcher icon status.
+    * Created `frontend/utils/dynamicIcon.js` with `syncAppIcon(user)`:
+      - Uses `getUserMembershipTier(user)` from `entitlements.js` as the single source of truth (verifying real subscription status, expiry dates, and Firestore).
+      - Automatically switches to Premium icon upon successful payment or active subscription.
+      - Automatically restores Standard icon upon subscription cancellation / expiry / logout.
+      - Integrated into `AuthContext` (login, logout, startup, session refresh) and `subscriptions/page.js` (direct activation, payment callback, cancellation).
+  - **Content & Legal Pages Updated**:
+    * Privacy Policy (`/privacy`): Documented dynamic launcher icon customization and verified membership status checks.
+    * About Expensy (`/about`): Added "Dynamic Membership App Icons" feature highlight and updated version to v1.2.2.
+    * Terms of Service (`/terms`): Added dynamic launcher icon terms under Section 5 (Premium Features).
+    * Help & Support (`/support`): Added FAQs explaining dynamic icon behavior and updated version diagnostics to v1.2.2.
+- [x] [8/21/2026 01:25 PM] Major Architectural Overhaul & Feature Releases (v1.2.3 Production Release):
+  - **1. AI Smart Bill Scanner High-Precision Item Extraction & Marquee UI**:
+    * Implemented semantic line-item extraction in `receiptScanner.js`: Identifies strictly genuine purchased items from item tables.
+    * Negative constraint filters: Subtotals, GST/CGST/SGST/VAT tax amounts, payment modes (UPI, Cash, Card, Net Banking), and written amounts in words (e.g. "INR Seven Hundred Ninety Six Only") are filtered out of item tables and mapped to dedicated receipt summary fields.
+    * Mathematical consistency check: Total amount (e.g. â‚¹796.00) is cross-validated against sum of items and taxes.
+    * Created `MarqueeText.js` and `MarqueeItemInput.js`: Full item names are stored untruncated in database and smoothly auto-scroll horizontally on overflow while remaining editable on focus.
+    * Single-request multimodal Gemini 2.5 pass with in-memory caching to eliminate redundant AI calls.
+  - **2. Deterministic Startup Gate & Zero-Flicker Cold Launch**:
+    * Created `AppStartupGate.js` wrapping the application root in `Providers.js`.
+    * Cold launches display `OpeningGreeting.js` immediately on frame 1 without blank white flashes or Home screen rendering underneath.
+    * Background auth initialization, local storage hydration, dynamic launcher icon syncing, and retina profile picture decoding occur seamlessly behind the greeting screen.
+  - **3. Real Operating-System Device Permissions Engine**:
+    * Rewrote `PermissionService.js`: Directly calls native `@capacitor/camera` (`Camera.requestPermissions({ permissions: ['camera', 'photos'] })`) and `@capacitor/local-notifications` / `@capacitor/push-notifications`.
+    * Tapping permission buttons immediately triggers native Android and iOS system permission dialogs.
+    * UI dynamically reports actual physical OS permission state (`Granted` vs `Not Granted`) with retry and settings recovery options, eliminating mock booleans.
+    * Device permissions are tracked independently per physical device without cross-device assumptions.
+  - **4. Authoritative Firebase Authentication & Multi-Device Cloud Sync**:
+    * Single source of truth anchored in Firebase Auth UID and canonical Google account ID.
+    * Existing users signing into a new device (Device B) are automatically identified via Firestore (`onboardingComplete: true`, `budget`, `expenses`), restoring all cloud history without risk of empty database overwrites.
+    * Clean 4-step onboarding for new users: `Name` (`/name-setup`) -> `Budget` (`/budget-setup`) -> `Permissions` (`/permissions-setup`) -> `Home` (`/dashboard`) -> `Guided Tour`.
+    * Interactive Guided Tour (`driver.js` in `tour.js`) starts automatically once upon first Home entry, permanently recording completion.
+  - **5. Hardware-Level Premium Haptic Feedback**:
+    * Centralized `HapticService.js`: Tier-gated strictly to Full Premium, AI Smart, and Developer accounts.
+    * Bridges native Android `Vibrator` service with `android.permission.VIBRATE` and Apple Taptic Engine with multi-level intensity hierarchy (Light, Medium, Heavy, Success, Warning, Error, Selection).
+    * Anti-spam throttle (35ms impact, 80ms notification) prevents buzzing or duplicate taps.
+  - **6. Spending Heatmap Today's Date Half-Red & Half-Blue Border**:
+    * Styled today's date tile in `ExpenseHeatmap.js` with a vibrant dual border (`borderTop/borderLeft: 2.5px solid #ef4444`, `borderRight/borderBottom: 2.5px solid #3b82f6`) with ambient dual glow.
+  - **8. Single Google Sign-In & Duplicate Dialog Elimination**:
+    * Identified root cause of duplicate Google account chooser dialog (Image 2) in `MainActivity.java`: `fallbackToAccountPicker` was triggering `AccountManager.newChooseAccountIntent`.
+    * Removed legacy `AccountManager` fallback entirely and streamlined to a single modern `GoogleSignInClient` instance.
+    * Added rapid-tap locks in both native Java (`isAuthInProgress`) and frontend React (`isAuthenticating`) to guarantee exactly ONE account picker prompt for ONE user tap.
+  - **9. Permanent Firebase Auth UID Data Restoration Across App Reinstalls**:
+    * Enforced `FirebaseAuth.currentUser.uid` as the canonical primary key (`users/{firebaseAuthUid}`).
+    * When a user uninstalls and reinstalls the app and logs in with the exact same Google account, 100% of their cloud-saved expenses, budgets, categories, profile photos, and memberships automatically restore seamlessly.
+  - **10. Fresh Install Authentication Flow & Permission Onboarding**:
+    * Fresh installations strictly display the Welcome / Login entry screen first (no premature auto-login from cached sessions).
+    * Deterministic routing logic:
+      - Brand New User: `/name-setup` â†’ `/budget-setup` â†’ `/permissions-setup` â†’ `/dashboard` â†’ Guided Tour.
+      - Existing User Reinstalling: Welcome â†’ Google Sign-In â†’ `/permissions-setup` â†’ `/dashboard`.
+      - Returning Active Session: Bypasses login directly to `/dashboard`.
+  - **11. Razorpay Indian UPI Payment Checkout (UPI Intent & QR)**:
+    * Sanitized Android WebView User-Agent in `MainActivity.java` removing `wv` and `Version/4.0` markers.
+    * Added package visibility `<queries>` in `AndroidManifest.xml` for all major Indian UPI applications (Google Pay, PhonePe, Paytm, BHIM, CRED, Navi, etc.).
+    * Handled deep-link URL interception in `UpiWebViewClient` for `upi://`, `tez://`, `phonepe://`, and `paytmmp://` intents.
+    * Configured Razorpay options with prioritized `block.upi` display sequence.
+  - **12. Rigid Fixed-Dimension Bill Item Rows with Auto-Marquee**:
+    * Fixed dimensions for every bill item row (`[ ITEM NAME BOX ] [ PRICE BOX ] [ DELETE BUTTON ]`).
+    * Zero stretching, zero line-wrapping, and zero button displacement regardless of item text length.
+    * Long text smoothly auto-scrolls horizontally inside the item box via `MarqueeText.js`.
+  - **13. True Center Alignment for Safe-to-Spend Breakdown Modal**:
+    * Configured viewport-anchored `motion.div` backdrop (`top: 0, left: 0, right: 0, bottom: 0, width: 100vw, height: 100dvh, zIndex: 999999`).
+    * Modal card auto-centers with `margin: auto` and floats clearly above all floating buttons and elevated bottom navigation bars.
+  - **14. Cleaned Phone Verification Success Screen**:
+    * Removed legacy WhatsApp billing card from `/phone-setup` Step 3, streamlining the onboarding completion step.
+  - **15. Legal & Documentation Pages Modernized**:
+    * Updated `/privacy`, `/about`, `/terms`, and `/support` with latest architecture notes, FAQs, and developer contact details (`expensysupport@gmail.com` and `amitkumarsingh24688@gmail.com`).
+  - **Future Roadmap & Planned Capabilities**:
+    * [ ] Smart SMS Auto-Detection (optional on-device local parser for bank SMS).
+    * [ ] Multi-Currency Conversion & Live Forex Exchange Rates.
+    * [ ] Interactive Financial Health Simulator with Goal Pacing & Runway Projection.
+    * [ ] Voice-assisted Quick Expense Entry with Natural Language Processing.
+    * [ ] Family L- [x] [8/25/2026 1:00 PM] Expensy v1.2.4 Architecture & Google Authentication Overhaul:
+  - **1. Resolved Google/Gmail Authentication Lifecycle Race Conditions**:
+    * Attached onAuthStateChanged(auth) as the immediate, primary authentication authority on app startup.
+    * Added isRoutingRef concurrency lock in app/page.js to guarantee single-flight atomic navigation without duplicate route triggers.
+  - **2. Safe End-to-End Diagnostic Checkpoints**:
+    * Implemented structured console logging tracing every hop of the auth pipeline without exposing tokens or sensitive user data.
+  - **3. Seamless Web & Native Parity**:
+    * Native Android: Directly invokes NativeGoogleAuthPlugin.signIn() with Google Play Services, retrieves Google ID token, and authenticates via signInWithCredential(auth, credential).
+    * Web Browser: Uses signInWithPopup(auth, googleProvider) with automatic popup-blocked fallback to signInWithRedirect.
+  - **4. Cancellation & Error Recovery**:
+    * Closing or cancelling Google account picker immediately clears loading states, enabling rapid retry without freezing login UI.
+  - **5. Synchronized Codebase & Rebuilt Production APK**:
+    * Updated Next.js static export with 0 errors across all routes.
+    * Synced web assets to Android Studio project via Capacitor.
+
+- [x] [8/27/2026 4:30 PM] Expensy v1.2.5 Upgrade — Apple-Grade 3D Liquid Canvas & CFP Advisor:
+  - **1. Certified CFP-Grade Personal Financial Advisor Engine (`app/chat/page.js`)**:
+    * Replaced basic conversational chatbot with a certified CFP-level financial intelligence engine.
+    * 6 Specialized Advisor Modes: 💡 Coach (habits), 📊 Analysis (velocity & breakdown), 💰 Affordability (Safe-to-Spend pacing), 🤝 Loans & Debt (payoff strategies), 📈 Portfolio (asset allocation), 🎯 Planner (savings goals & runway).
+    * Live Financial Snapshot Card rendering dynamic situational prompts computed directly from user's live numbers.
+  - **2. Apple-Grade 3D Liquid Glass & Shallow Water Background (`LiveWaterBackground.js`)**:
+    * 64-node coupled wave mesh physics engine simulating physical shallow-water tray dynamics.
+    * Responsive to device gyroscope orientation tilt, physical angular velocity inertia sloshing, accelerometer shake, and capillary ripples on touch.
+    * Clamped to 60 FPS timestamp throttling with automatic visibility pause on app backgrounding to preserve battery.
+  - **3. Master Developer App Data Inspector (`app/developer-access/registered-accounts/details/page.js`)**:
+    * Scoped inspection dashboard for user accounts: live session biodata, presence status, financial health metrics, AI quota allocations, and membership override controls.
+
+- [x] [8/29/2026 3:45 PM] Expensy v1.2.6 Production Release — Global Performance Emergency Refactor:
+  - **1. Domain-Isolated Event Architecture**:
+    * Segregated event channels (`financial-data-updated` vs `user-updated` vs silent cosmetic updates). Changing themes or wallpapers updates CSS in <16ms without re-parsing financial data from disk.
+  - **2. Root Layout Bundle Code-Splitting**:
+    * Code-split heavy modals (`AddExpenseModal`, `AddLoanModal`, `DeveloperAccessModal`, etc.) with `next/dynamic` lazy loading. Shared initial JS strictly capped at **85.3 kB**.
+  - **3. Total Net Worth 0ms Calculation Pipeline**:
+    * Optimized synchronous aggregation pipelines across `liquidCash`, `totalInvestmentsValue`, `totalLoansOwed`, and `categoryValues` with 0ms load time.
+  - **4. Developer Access Database Flooding Fix**:
+    * Scoped live account listeners exclusively to `/developer-access/registered-accounts` with complete unmount teardown, preventing continuous streaming into memory.
+  - **5. Legal, About, Support & Privacy Documentation Synchronization**:
+    * Updated `/privacy`, `/about`, `/terms`, and `/support` to reflect v1.2.6 release, CFP advisor details, 60fps 3D water transparency, AI monthly quotas, and expanded roadmap.
+  - **6. Android Studio Code Sync & Clean Production APK Build**:
+    * Built clean Next.js static export (`out/`), synced assets to Android Studio project via `npx cap sync android`, and compiled fresh `Expensy_v1.2.6.apk`.
+
+- Future Roadmap & Planned Upgrades:
+  - [ ] **Smart Bank CSV / PDF Statement Importer**: Auto-categorization and batch expense importing from HDFC, SBI, ICICI, Axis, and Kotak Bank statements with on-device heuristics.
+  - [ ] **Group Expense Auto-Settlement with Direct UPI Deep-Linking**: Automatic deep links initiating UPI payment directly within PhonePe, Google Pay, or Paytm for group bill splits.
+  - [ ] **Live Multi-Currency FX Engine**: Real-time currency conversions for international travelers with automatic INR base conversion and historical exchange rate indexing.
+  - [ ] **Wear OS & Apple Watch Quick Expense Tile**: Voice entry and quick-spend tile directly from smartwatches.
+  - [ ] **Family Sub-Budgets & Shared Ledger 2.0**: Granular allowance controls and shared household budgets with real-time multi-user sync.
+  - [ ] **Tax Estimation & Section 80C/D Deductions Planner**: Indian tax regime comparison (Old vs. New) based on logged investments and health expenses.
+  - [ ] **Desktop & Tablet Expanded Dashboard**: Full-screen keyboard-accelerated data ledger, customizable widgets, and advanced analytics for wide screens.
+
+================================================================================
+          Last Updated: August 29, 2026 - v1.2.6 Production Release & Refactor
+================================================================================
+

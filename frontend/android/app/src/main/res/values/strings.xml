@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<resources>
+    <string name="app_name">Expensy</string>
+    <string name="title_activity_main">Expensy</string>
+    <string name="package_name">com.expensy.app</string>
+    <string name="custom_url_scheme">com.expensy.app</string>
+    <string name="server_client_id">792071537792-1q1g215abjk2d8kiqgud87ca95fq1bld.apps.googleusercontent.com</string>
+</resources>

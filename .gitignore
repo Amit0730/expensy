@@ -1,0 +1,39 @@
+# Environment & local secrets
+.env
+.env*
+!.env.example
+
+# Signing keys & keystores
+*.keystore
+*.jks
+*.pem
+*.p12
+key.properties
+
+# Vercel
+.vercel
+
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+
+# IDE & OS
+.idea/
+.DS_Store
+Thumbs.db
+
+# Scratch & temporary files
+scratch/
+
+# Android / iOS build artifacts & Capacitor synced web assets
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/app/src/main/assets/public/
+frontend/ios/App/build/
+frontend/ios/App/Pods/
+frontend/ios/App/App/public/
+
+# Binary APK packages (distributed via GitHub Releases)
+*.apk

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Our Ecosystem Apps — Expensy Pro</title>
+  <link rel="stylesheet" href="/_next/static/css/7e06df5a4d747179.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #f8fafc;
+      padding: 24px;
+      padding-top: max(24px, env(safe-area-inset-top));
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+    }
+    .badge-dev {
+      background: rgba(139, 92, 246, 0.25);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      color: #c084fc;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hero-card {
+      background: rgba(30, 27, 75, 0.65);
+      border-radius: 28px;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      backdrop-filter: blur(16px);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      box-shadow: 0 12px 30px rgba(168, 85, 247, 0.4);
+      margin-bottom: 20px;
+    }
+    .app-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .version-tag {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+    .download-btn {
+      padding: 16px 36px;
+      background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+      color: white;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(168, 85, 247, 0.4);
+      transition: transform 0.2s;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .download-btn:hover { transform: translateY(-2px); }
+    .section-card {
+      background: rgba(15, 23, 42, 0.75);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #e2e8f0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .user-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <a href="/profile" class="back-btn">←</a>
+        <div>
+          <h1 style="font-size:22px; font-weight:800; margin:0;">Our Ecosystem Apps</h1>
+          <span style="font-size:12px; color:#a5b4fc; font-weight:600;">Exclusive Developer Suite</span>
+        </div>
+      </div>
+      <span class="badge-dev">DEV ONLY</span>
+    </header>
+
+    <section class="hero-card">
+      <div class="app-icon">⏰</div>
+      <h2 class="app-title">Clock App Pro <span class="version-tag">v1.0.0 Stable</span></h2>
+      <p style="font-size:15px; color:#cbd5e1; max-width:620px; line-height:1.6; margin-bottom:12px;">
+        A high-performance World Clock, Smart Alarm, Precision Lap Stopwatch, Focus Pomodoro Timer & Sleep Cycle Tracker crafted for modern productivity.
+      </p>
+
+      <a href="/ClockApp_v1.0.0.apk" download="ClockApp_v1.0.0.apk" class="download-btn" id="dl-btn">
+        📥 Download Clock App APK (v1.0.0)
+      </a>
+      <span style="font-size:12px; color:#94a3b8; margin-top:10px;">Size: 14.8 MB • Compatible with Android 8.0+</span>
+    </section>
+
+    <section class="section-card">
+      <h3 class="section-title">📖 App Explanation & Overview</h3>
+      <p style="color:#94a3b8; line-height:1.7; font-size:14.5px; margin-bottom:12px;">
+        <strong style="color:#f1f5f9;">Clock App Pro</strong> is built to redefine how you manage time across global time zones, daily morning routines, and deep focus sessions. Designed with an ultra-smooth 60fps UI and customizable OLED dark mode, it integrates seamlessly into daily productivity workflows.
+      </p>
+      <p style="color:#94a3b8; line-height:1.7; font-size:14.5px;">
+        Equipped with smart snooze algorithms, location-aware world clocks, and high-frequency millisecond stopwatch tracking, it empowers students, remote workers, and athletes to maintain accurate timing precision.
+      </p>
+    </section>
+
+    <section class="section-card">
+      <h3 class="section-title">👥 Target Users & Audience</h3>
+      <div class="grid-2">
+        <div class="user-card">
+          <h4 style="font-size:15px; font-weight:700; color:#f1f5f9; margin-bottom:6px;">🌐 Remote Workers & Travelers</h4>
+          <p style="font-size:13px; color:#94a3b8; margin:0; line-height:1.5;">Instant multi-city world clock comparison for global meeting schedules.</p>
+        </div>
+        <div class="user-card">
+          <h4 style="font-size:15px; font-weight:700; color:#f1f5f9; margin-bottom:6px;">⚡ Students & Developers</h4>
+          <p style="font-size:13px; color:#94a3b8; margin:0; line-height:1.5;">Built-in Pomodoro focus timer to boost study efficiency & coding sessions.</p>
+        </div>
+        <div class="user-card">
+          <h4 style="font-size:15px; font-weight:700; color:#f1f5f9; margin-bottom:6px;">⏱️ Athletes & Trainers</h4>
+          <p style="font-size:13px; color:#94a3b8; margin:0; line-height:1.5;">Precision millisecond lap recorder with instant split timing exports.</p>
+        </div>
+        <div class="user-card">
+          <h4 style="font-size:15px; font-weight:700; color:#f1f5f9; margin-bottom:6px;">🌙 Heavy Sleepers</h4>
+          <p style="font-size:13px; color:#94a3b8; margin:0; line-height:1.5;">Gradual sunrise sound alarms with math challenge wake-up locks.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer style="text-align:center; color:#64748b; font-size:13px; padding:20px 0;">
+      Expensy Developer Suite • Clock App v1.0.0 • All Rights Reserved
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('dl-btn').addEventListener('click', function() {
+      var btn = this;
+      btn.innerText = '📥 Downloading ClockApp...';
+      setTimeout(function() {
+        btn.innerText = '📥 Download Clock App APK (v1.0.0)';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
