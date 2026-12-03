@@ -27,7 +27,8 @@ Thumbs.db
 scratch/
 
 # Android / iOS build artifacts & Capacitor synced web assets
-frontend/android/.gradle/
+**/.gradle/
+local.properties
 frontend/android/build/
 frontend/android/app/build/
 frontend/android/app/src/main/assets/public/
